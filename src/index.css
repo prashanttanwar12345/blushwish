@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+
+  --color-blush-50: #fff5f6;
+  --color-blush-100: #ffe4e8;
+  --color-blush-200: #ffccd5;
+  --color-blush-300: #ffa3b3;
+  --color-blush-400: #ff6f87;
+  --color-blush-500: #f43f5e;
+  --color-blush-600: #e11d48;
+  --color-blush-700: #be123c;
+  --color-blush-800: #9f1239;
+  --color-blush-900: #881337;
+
+  --color-lavender-50: #faf5ff;
+  --color-lavender-100: #f3e8ff;
+  --color-lavender-200: #e9d5ff;
+  --color-lavender-300: #d8b4fe;
+  --color-lavender-400: #c084fc;
+  --color-lavender-500: #a855f7;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-slate-800 bg-stone-50/50 dark:bg-slate-900 dark:text-slate-100 antialiased selection:bg-rose-100 selection:text-rose-900 dark:selection:bg-rose-900 dark:selection:text-white transition-colors duration-300;
+  }
+}
+
+@layer utilities {
+  .pulse-dot {
+    animation: pulseDot 2s ease-in-out infinite;
+  }
+  
+  .phone-float {
+    animation: phoneFloat 6s ease-in-out infinite;
+  }
+  
+  .icon-float {
+    animation: floatUpSoft 4.5s ease-in-out infinite;
+  }
+
+  .animate-shine {
+    animation: shine 1.5s ease-in-out infinite;
+  }
+
+  .btn-hover-scale {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-hover-scale:hover { 
+    transform: translateY(-2px) scale(1.02); 
+    box-shadow: 0 12px 24px -6px rgba(244,63,94,0.3); 
+  }
+  .btn-hover-scale:active { 
+    transform: translateY(0) scale(0.98); 
+  }
+
+  .modal-backdrop {
+    background: rgba(15,10,20,0.5); 
+    backdrop-filter: blur(8px); 
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.7); transform: scale(1); }
+  50% { box-shadow: 0 0 0 14px rgba(34,197,94,0); transform: scale(1.15); }
+}
+
+@keyframes phoneFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
+}
+
+@keyframes floatUpSoft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes floatPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 8px 24px rgba(37,211,102,0.3); }
+  50% { transform: scale(1.06); box-shadow: 0 12px 30px rgba(37,211,102,0.5); }
+}
+
+@keyframes shine {
+  100% { transform: translateX(250%) skewX(-30deg); }
+}
+
+.whatsapp-float {
+  animation: floatPulse 3s ease-in-out infinite;
+}
+.whatsapp-float:hover {
+  animation: none;
+}
+
